@@ -1,17 +1,17 @@
-# siteaudit
+# webguard-scanner
 
 **Website vulnerability scanner that tells you *how to fix* every issue it finds.**
 
-Enter a domain or URL. siteaudit checks the site for common security misconfigurations and returns a graded report (A–F). Every finding includes evidence, why it matters, and copy-paste fixes for nginx, Apache, Express, Django, Flask, and PHP.
+Enter a domain or URL. webguard-scanner checks the site for common security misconfigurations and returns a graded report (A–F). Every finding includes evidence, why it matters, and copy-paste fixes for nginx, Apache, Express, Django, Flask, and PHP.
 
 ```
-$ siteaudit scan example.com
+$ webguard scan example.com
 
 Score  : 58/100  Grade D
 Issues : critical=0  high=1  medium=4  low=5  info=2
 
 [1] HIGH  CORS reflects any Origin  (CORS)
-    Evidence: Origin: https://evil-siteaudit.example -> Access-Control-Allow-Origin: https://evil-siteaudit.example
+    Evidence: Origin: https://evil-webguard.example -> Access-Control-Allow-Origin: https://evil-webguard.example
     Why: ...
     Fix:
       const cors = require('cors');
@@ -38,32 +38,33 @@ Exposed-file checks verify the response *content* (e.g. `.git/HEAD` must start w
 ## Install
 
 ```bash
-git clone https://github.com/Rohit16204/siteaudit
-cd siteaudit
+git clone https://github.com/Rohit16204/webguard-scanner
+cd webguard-scanner
 pip install -e .
+# installs the `webguard` command (alias: `webguard-scanner`)
 ```
 
 ## Usage
 
 ### CLI
 ```bash
-siteaudit scan example.com                       # passive scan
-siteaudit scan https://mysite.com --html report.html --json report.json
-siteaudit scan https://mysite.com --active --i-have-permission
-siteaudit scan http://localhost:3000 --active --i-have-permission   # your local dev site
-siteaudit scan mysite.com --fail-on high          # exit 1 in CI if any high/critical issue
+webguard scan example.com                       # passive scan
+webguard scan https://mysite.com --html report.html --json report.json
+webguard scan https://mysite.com --active --i-have-permission
+webguard scan http://localhost:3000 --active --i-have-permission   # your local dev site
+webguard scan mysite.com --fail-on high          # exit 1 in CI if any high/critical issue
 ```
 
 ### Web UI
 ```bash
-siteaudit serve            # http://127.0.0.1:8000. Can scan localhost / LAN sites
-siteaudit serve --public   # binds 0.0.0.0 and BLOCKS private/internal IPs (SSRF protection)
+webguard serve            # http://127.0.0.1:8000. Can scan localhost / LAN sites
+webguard serve --public   # binds 0.0.0.0 and BLOCKS private/internal IPs (SSRF protection)
 ```
 JSON API: `POST /api/scan` with `{"target": "example.com", "active": false, "i_have_permission": true}`
 
 ### Python library
 ```python
-from siteaudit import scan
+from webguard_scanner import scan
 r = scan("example.com")
 print(r.grade, r.score)
 for f in r.findings:
@@ -74,14 +75,14 @@ for f in r.findings:
 ## Try it on a deliberately vulnerable site
 ```bash
 python demo/vulnerable_app.py        # http://127.0.0.1:5005 (never deploy this)
-siteaudit scan http://127.0.0.1:5005 --active --i-have-permission --html demo.html
+webguard scan http://127.0.0.1:5005 --active --i-have-permission --html demo.html
 ```
 You should get grade **F** with ~22 findings, including the exposed `.git` and `.env`, reflected CORS with credentials, and outdated jQuery/Lodash.
 
 ## Use in CI (GitHub Actions)
 ```yaml
-- run: pip install git+https://github.com/Rohit16204/siteaudit
-- run: siteaudit scan https://staging.mysite.com --fail-on high --html siteaudit.html
+- run: pip install git+https://github.com/Rohit16204/webguard-scanner
+- run: webguard scan https://staging.mysite.com --fail-on high --html webguard.html
 ```
 
 ## Tests
@@ -95,7 +96,7 @@ Starts at 100. Each finding subtracts: critical 30, high 15, medium 7, low 3, in
 A ≥ 90 · B ≥ 80 · C ≥ 65 · D ≥ 50 · F < 50.
 
 ## Limits
-siteaudit finds **configuration** problems. It does **not** inject payloads (no SQLi/XSS fuzzing), log in, or crawl, and a good grade does not mean a site is secure. For deeper testing of your own apps, use OWASP ZAP or Burp Suite.
+webguard-scanner finds **configuration** problems. It does **not** inject payloads (no SQLi/XSS fuzzing), log in, or crawl, and a good grade does not mean a site is secure. For deeper testing of your own apps, use OWASP ZAP or Burp Suite.
 
 ## Legal
 Only scan websites you own or have written permission to test. Unauthorized scanning may be illegal in your country (e.g. IT Act 2000 §43 in India, CFAA in the US).

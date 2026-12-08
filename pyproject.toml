@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "siteaudit"
+name = "webguard-scanner"
 version = "0.1.0"
 description = "Website vulnerability scanner that explains every issue and how to fix it"
 readme = "README.md"
@@ -17,10 +17,11 @@ keywords = ["security", "scanner", "web", "vulnerability", "headers", "owasp"]
 dev = ["pytest>=7"]
 
 [project.scripts]
-siteaudit = "siteaudit.cli:main"
+webguard = "webguard_scanner.cli:main"
+webguard-scanner = "webguard_scanner.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/Rohit16204/siteaudit"
+Homepage = "https://github.com/Rohit16204/webguard-scanner"
 
 [tool.setuptools]
-packages = ["siteaudit"]
+packages = ["webguard_scanner"]

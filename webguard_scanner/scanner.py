@@ -16,7 +16,7 @@ import urllib3
 
 from .fixes import CATALOG, SEVERITY_ORDER, SEVERITY_PENALTY
 
-USER_AGENT = "siteaudit/0.1 (+https://github.com/Rohit16204/siteaudit)"
+USER_AGENT = "webguard-scanner/0.1 (+https://github.com/Rohit16204/webguard-scanner)"
 TIMEOUT = 10
 
 
@@ -335,7 +335,7 @@ class Scanner:
 
     # ---- CORS
     def _check_cors(self, resp):
-        evil = "https://evil-siteaudit.example"
+        evil = "https://evil-webguard.example"
         r = self.get(resp.url, headers={"Origin": evil}, allow_redirects=False)
         acao = r.headers.get("Access-Control-Allow-Origin", "")
         creds = r.headers.get("Access-Control-Allow-Credentials", "").lower() == "true"
@@ -430,8 +430,8 @@ class Scanner:
         allow = (r.headers.get("Allow", "") + "," + r.headers.get("Access-Control-Allow-Methods", "")).upper()
         risky = [m for m in ("TRACE", "PUT", "DELETE", "CONNECT") if m in allow]
         t = self.s.request("TRACE", resp.url, timeout=self.timeout, verify=self.verify,
-                           headers={"X-Siteaudit-Trace": "1"})
-        if t.status_code == 200 and "x-siteaudit-trace" in t.text.lower() and "TRACE" not in risky:
+                           headers={"X-Webguard-Trace": "1"})
+        if t.status_code == 200 and "x-webguard-trace" in t.text.lower() and "TRACE" not in risky:
             risky.append("TRACE (echoes request)")
         if risky:
             self.add("dangerous-methods", f"Allowed: {', '.join(risky)}")

@@ -9,14 +9,14 @@ from .report import CSS, to_html
 from .scanner import scan
 
 PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>siteaudit</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>webguard-scanner</title>
 <style>{{ css|safe }}
 form{background:#171a21;border:1px solid #262a33;border-radius:12px;padding:20px;margin:20px 0}
 input[type=text]{width:100%;padding:12px 14px;font-size:16px;border-radius:8px;border:1px solid #333;background:#0b0d11;color:#eee}
 label{display:block;margin-top:12px;color:#ccc}button{margin-top:16px;padding:11px 22px;font-size:15px;font-weight:600;border:0;border-radius:8px;background:#3b82f6;color:#fff;cursor:pointer}
 button:disabled{opacity:.6}.errbox{background:#3a1212;border:1px solid #7a2020;padding:12px;border-radius:8px}
 </style></head><body><div class="wrap">
-<h1>siteaudit</h1><div class="muted">Find common web vulnerabilities and get step-by-step fixes.</div>
+<h1>webguard-scanner</h1><div class="muted">Find common web vulnerabilities and get step-by-step fixes.</div>
 <form method="post" action="/" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').innerText='Scanning…'">
 <input type="text" name="target" placeholder="example.com or https://mysite.com" value="{{ target }}" required autofocus>
 <label><input type="checkbox" name="active" {% if active %}checked{% endif %}> Active checks (exposed files like .git / .env, directory listing, HTTP methods)</label>

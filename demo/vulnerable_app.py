@@ -1,7 +1,7 @@
-"""A deliberately INSECURE local site for trying siteaudit. Never deploy this.
+"""A deliberately INSECURE local site for trying webguard. Never deploy this.
 
     python demo/vulnerable_app.py          # serves http://127.0.0.1:5005
-    siteaudit scan http://127.0.0.1:5005 --active --i-have-permission
+    webguard scan http://127.0.0.1:5005 --active --i-have-permission
 """
 from flask import Flask, Response, request
 

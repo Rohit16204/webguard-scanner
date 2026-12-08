@@ -9,9 +9,9 @@ from werkzeug.serving import make_server
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demo"))
 
-from siteaudit import scan  # noqa: E402
-from siteaudit.report import to_html, to_json, to_text  # noqa: E402
-from siteaudit.cli import main  # noqa: E402
+from webguard_scanner import scan  # noqa: E402
+from webguard_scanner.report import to_html, to_json, to_text  # noqa: E402
+from webguard_scanner.cli import main  # noqa: E402
 import vulnerable_app  # noqa: E402
 
 
@@ -123,7 +123,7 @@ def test_cli_fail_on(vuln, tmp_path):
 
 
 def test_web_ui_blocks_private_when_public(vuln):
-    from siteaudit.web import create_app
+    from webguard_scanner.web import create_app
     c = create_app(allow_private=False).test_client()
     resp = c.post("/api/scan", json={"target": vuln, "i_have_permission": True})
     assert resp.status_code == 400

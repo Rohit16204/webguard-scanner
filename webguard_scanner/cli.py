@@ -1,8 +1,8 @@
 """Command line interface.
 
-  siteaudit scan example.com
-  siteaudit scan https://mysite.dev --active --i-have-permission --html report.html
-  siteaudit serve            # web UI on http://127.0.0.1:8000
+  webguard scan example.com
+  webguard scan https://mysite.dev --active --i-have-permission --html report.html
+  webguard serve            # web UI on http://127.0.0.1:8000
 """
 import argparse
 import sys
@@ -15,7 +15,7 @@ SEV_RANK = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="siteaudit", description="Website vulnerability scanner with fix guidance")
+    p = argparse.ArgumentParser(prog="webguard", description="Website vulnerability scanner with fix guidance")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
 
