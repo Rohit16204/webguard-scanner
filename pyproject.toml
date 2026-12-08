@@ -7,7 +7,7 @@ name = "siteaudit"
 version = "0.1.0"
 description = "Website vulnerability scanner that explains every issue and how to fix it"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Rohit" }]
 dependencies = ["requests>=2.28", "flask>=2.3"]
